@@ -31,7 +31,7 @@ server.registerTool(
   "galaxy_list",
   {
     title: "List GalaxyJS animations & components",
-    description: "List all 60 animations and 13 components (with one-line descriptions). Optionally filter by keyword or restrict to one kind.",
+    description: "List every scene and component (with one-line descriptions). Optionally filter by keyword or restrict to one kind.",
     inputSchema: {
       kind: z.enum(["all", "animations", "components"]).optional().describe("Restrict results. Default: all."),
       query: z.string().optional().describe("Case-insensitive keyword filter, e.g. 'star', 'rain', 'modal'."),
@@ -47,7 +47,7 @@ server.registerTool(
     title: "Get a GalaxyJS animation or component",
     description: "Full detail for one animation (all options + defaults + a ready usage snippet) or one component (its API/usage).",
     inputSchema: {
-      name: z.string().describe("An animation name (e.g. 'nebula', 'matrix') or component name (e.g. 'toast', 'drawer')."),
+      name: z.string().describe("An animation name (e.g. 'aurora', 'eclipse') or component name (e.g. 'toast', 'drawer')."),
     },
     annotations: RO,
   },
@@ -60,7 +60,7 @@ server.registerTool(
     title: "Generate ready-to-paste GalaxyJS code",
     description: "Return copy-paste code for an animation or component. For animations, format 'js' returns the Galaxy.create() line; 'html' returns a full minimal page with CDN tags.",
     inputSchema: {
-      type: z.string().describe("Animation or component name, e.g. 'nebula', 'warp', 'toast'."),
+      type: z.string().describe("Animation or component name, e.g. 'aurora', 'warp', 'toast'."),
       target: z.string().optional().describe("CSS selector or element id for the host element. Default '#galaxy'."),
       options: z.record(z.any()).optional().describe("Animation options object, e.g. { speed: 1.5, colors: ['#7c5cff','#22d3ee'] }."),
       format: z.enum(["js", "html"]).optional().describe("Output format for animations. Default 'js'."),

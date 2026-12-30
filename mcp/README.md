@@ -47,10 +47,10 @@ npx @modelcontextprotocol/inspector node mcp/server.mjs
 
 ## Example agent flow
 
-> "Add a slow purple nebula background to `#hero`."
+> "Add a slow aurora background to `#hero`."
 
-1. `galaxy_get { "name": "nebula" }` → sees options (`count`, `speed`, `colors`, …).
-2. `galaxy_snippet { "type": "nebula", "target": "#hero", "options": { "speed": 0.6, "colors": ["#7c5cff", "#4c1d95"] }, "format": "html" }`
+1. `galaxy_get { "name": "aurora" }` → sees options (`height`, `speed`, `colors`, …).
+2. `galaxy_snippet { "type": "aurora", "target": "#hero", "options": { "speed": 0.6, "colors": ["#3dffa0", "#c23a6e"] }, "format": "html" }`
 3. → returns ready-to-paste HTML with the CDN tags and the `Galaxy.create()` call.
 
 ## Maintenance

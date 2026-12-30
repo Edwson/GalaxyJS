@@ -8,101 +8,29 @@ const path = require("path");
 const Galaxy = require("../galaxy.js");
 
 const ANIM_DESC = {
-  starfield: "Drifting parallax stars with twinkle",
-  warp: "Hyperspace streaks from the center",
-  blackHole: "Accretion disk with gravitational-lensing glow",
-  nebula: "Drifting layered gas clouds",
-  spiral: "Rotating logarithmic galaxy arms",
-  meteors: "Diagonal shooting stars",
-  constellation: "Connected node network, reacts to the pointer",
-  particles: "Cursor repel / attract particle field",
-  aurora: "Flowing ribbons of light",
-  wormhole: "Receding tunnel of rings",
-  orbits: "Planets circling a star",
-  pulsar: "Rhythmic expanding rings",
-  gradient: "Animated mesh-gradient backdrop",
-  fireflies: "Wandering glow that breathes (interactive)",
-  matrix: "Falling digital rain",
-  plasma: "Smooth flowing color field",
-  fireworks: "Launching shells that burst",
-  snow: "Drifting snowfall with wind",
-  waves: "Layered ocean of sine waves",
-  dna: "Rotating double helix",
-  lightning: "Branching bolts that flash",
-  ripples: "Expanding concentric rings (interactive)",
-  comets: "Glowing comets with trailing tails",
-  confetti: "Celebratory falling paper",
-  bubbles: "Gentle rising bubbles",
-  fog: "Drifting layered mist",
-  grid: "Synthwave perspective floor",
-  rain: "Angled rainfall",
-  vortex: "Particles spiralling into the core",
-  sparkle: "Twinkling glints",
-  tunnel: "Neon polygon tunnel",
-  swarm: "Flocking boids, reacts to the pointer",
-  ribbons: "Flowing silk ribbons",
-  flowfield: "Particles following a flow field",
-  globe: "Rotating dotted sphere",
-  heartbeat: "ECG monitor sweep",
-  equalizer: "Audio frequency bars",
-  clock: "Luminous analog clock (real time)",
-  rays: "Rotating volumetric light rays",
-  radar: "Sweeping radar with blips",
-  embers: "Rising fire sparks",
-  typewriter: "Typing text effect (set `text`)",
-  spirograph: "Evolving hypotrochoid curves",
-  supernova: "A star charges, collapses, then erupts in a shockwave",
-  quasar: "Black-hole core with edge-on accretion disk + twin jets",
-  starcluster: "A dense globular cluster rotating in 3D with depth",
-  cosmicWeb: "Large-scale filaments linking glowing nodes",
-  eclipse: "Dark disk ringed by a living corona + diamond-ring flash",
-  corona: "A roiling star with granulation and arcing prominences",
-  galaxyMerge: "Two galactic cores orbiting with tidal star streams",
-  lattice: "A rotating crystalline icosahedron, glowing edges",
-  moire: "Two drifting ring sets interfering into shimmer",
-  starburst: "A breathing lens flare with chromatic spikes",
-  pillars: "Towering nebular gas columns with embedded glints",
-  ionstorm: "Electric plasma arcs leaping from a core to the rim",
-  stardust: "Ultra-fine luminous dust on a parallax current",
-  orrery: "Tilted concentric rings turning like an armillary",
-  oscilloscope: "Morphing Lissajous curves on a phosphor screen",
-  bokeh: "Defocused additive light discs drifting through depth",
-  magnetosphere: "Dipole field lines with pole-to-pole particle streams",
-
-  /* v3.3 "Deep Field" — relativistic & gravitational */
-  lensing: "Schwarzschild lensing of a background starfield, with the Einstein ring",
-  accretionDisk: "Accretion disk with relativistic Doppler beaming and gravitational redshift",
-  nBody: "Gravitational n-body integration with real orbital trails",
-  tidalStream: "A satellite torn into leading and trailing tidal tails past the Roche limit",
-  inspiral: "Binary inspiral shedding orbital energy as gravitational waves",
-
-  /* v3.3 — volumetric & raymarched (WebGL2) */
+  starfield: "The Milky Way edge on, with dust lanes, red hydrogen regions and stars in true blackbody colours",
+  warp: "Stars stretched past the window, bluer ahead and redder behind",
+  aurora: "Aurora curtains marched through altitude, green low down and red higher up, reflected in a lake",
+  starSurface: "A star in hydrogen light: fibrils, dark filaments, bright active regions and prominences",
+  atmosphere: "Orbital sunrise with Rayleigh and Mie scattering, clouds and city lights",
+  lensing: "A galaxy cluster bending the galaxies behind it into arcs; the pointer carries the cluster",
+  protoplanetary: "A flared disk around a young star, with gaps and wakes where planets are forming",
+  eclipse: "Totality with a threaded corona, prominences and a diamond ring",
+  supernova: "A supernova remnant: hydrogen filaments outside, ionised oxygen inside",
+  pulsar: "A neutron star with dipole field lines and two sweeping beams",
+  comets: "One comet with a straight gas tail and a curved dust tail",
+  wormhole: "Light traced through a wormhole throat to another sky",
+  inspiral: "Two compact masses spiralling in, with gravitational waves drawn on a surface",
   volumetricNebula: "Raymarched gas with Beer-Lambert absorption and Henyey-Greenstein scattering",
-  starSurface: "A photosphere with convective granulation, limb darkening, spots and prominences",
-  atmosphere: "A planetary limb with Rayleigh and Mie scattering through a decaying shell",
   dustLanes: "Interstellar dust with self-shadowing, silhouetted against a luminous field",
-  protoplanetary: "A flared young-star disk with planet-carved gaps and scattering asymmetry",
-
-  /* v3.3 — instruments */
-  spectrograph: "A stellar absorption spectrum with named lines, scannable by pointer",
-  transitCurve: "An exoplanet transit light curve with limb-darkened ingress and egress",
-  waterfall: "A radio-telescope spectrogram scrolling in time",
-  hrDiagram: "A Hertzsprung-Russell diagram with a synthetic stellar population",
-  pulsarTiming: "A folded pulse profile building up, with timing residuals below",
-
-  /* v3.3 — pointer-driven & generative */
-  gravityWell: "Drag a mass and watch particles fall into real inverse-square orbits",
-  nebulaPaint: "Paint a nebula into an advecting, diffusing fluid field",
-  solarWind: "Solar wind deflected around a magnetosphere, with bow shock and polar cusps",
-  starForge: "Seed star systems that condense out of collapsing clouds",
   relativisticJets: "Twin relativistic jets from a spinning black hole and its torus",
-  // three.js tier (optional dependency, lazily loaded)
+  starForge: "Seed star systems that condense out of collapsing clouds",
+  oscilloscope: "Slowly changing Lissajous curves on a phosphor screen",
   eventHorizon: "Schwarzschild black hole ray-traced in curved spacetime, with Doppler beaming",
   molecularCloud: "Raymarched 3D volume lit from within by an embedded protostar",
   spiralForge: "340,000 GPU-instanced stars on differential-rotation orbits",
   ringedWorld: "Gas giant with Rayleigh atmosphere and mutual ring/planet shadowing",
   gravitySim: "GPGPU leapfrog N-body: two interacting disks with tidal tails",
-  starGlare: "Hand-rolled HDR bloom, anamorphic streak and lens aberration chain",
 };
 
 const COMPONENTS = [
@@ -148,37 +76,45 @@ const tierCount = animations.reduce(function (acc, a) {
   return acc;
 }, {});
 
+// Counted last, so installing them does not touch the main list above.
+const classicNames = (function () {
+  const before = Galaxy.list();
+  require("../galaxy.classic.js")(Galaxy);
+  return Galaxy.list().filter(function (n) { return before.indexOf(n) < 0; });
+})();
+
 const manifest = {
   name: "galaxyjs",
   version: Galaxy.version,
   title: "GalaxyJS",
-  description: "Cosmic animation & UI component library with one unified API. Zero required dependencies; six optional three.js scenes.",
+  description: "Space scenes for the web and a small set of interface parts. Zero required dependencies; five scenes use three.js, loaded on demand.",
   homepage: "https://github.com/Edwson/GalaxyJS",
   author: { name: "Ed Chen", url: "https://www.edwson.com" },
   license: "MIT",
   cdn: {
-    js: "https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.js",
-    css: "https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.css",
+    js: "https://edwson.github.io/GalaxyJS/galaxy.min.js",
+    css: "https://edwson.github.io/GalaxyJS/galaxy.min.css",
   },
   install: {
-    script: '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.css">\n<script src="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.js"></script>',
+    script: '<link rel="stylesheet" href="https://edwson.github.io/GalaxyJS/galaxy.min.css">\n<script src="https://edwson.github.io/GalaxyJS/galaxy.min.js"></script>',
     npm: 'npm install github:Edwson/GalaxyJS   //  import Galaxy from "galaxyjs"; import "galaxyjs/galaxy.css";',
   },
   api: {
     create: "Galaxy.create(type, target, options) -> instance{ start, stop, pause, resume, update, destroy }",
     scrollScene: "Galaxy.scrollScene(stickyStage, { scenes:[type|{type,options}], track?, onProgress?, reducedScene? }) -> { progress, layers, destroy } — bind scroll progress to a crossfading cinematic sequence of scenes; runs only the visible pair (battery-friendly), reduced-motion shows one static frame",
+    extend: "Galaxy.extend(kit => …) — kit.registerShader, kit.registerThree, kit.glsl (noise, stars, blackbody, tone mapping) and helpers for writing your own scenes",
     register: "Galaxy.register(name, { defaults, setup })",
     rendererOf: 'Galaxy.rendererOf(name) -> "2d" | "webgl2" | "three"',
     useThree: "Galaxy.useThree(THREE) — supply your own three.js so the optional scenes never touch the network",
     theme: 'Galaxy.theme("dark"|"light"|{ accent, bg, ... })',
     toggleTheme: "Galaxy.toggleTheme()",
     autoInit: "Galaxy.autoInit(scope?) — runs automatically; also wires data-* components",
-    declarative: '<div data-galaxy="nebula" data-galaxy-speed="1.5"></div>',
+    declarative: '<div data-galaxy="aurora" data-galaxy-speed="1.5"></div>',
   },
-  oneLiner: "Galaxy.create('nebula', '#hero')",
+  oneLiner: "Galaxy.create('eventHorizon', '#hero')",
   notes: [
-    "Every option also accepts: speed (number), colors (hex[]), background (hex), autoplay (bool).",
-    "interactive:true makes constellation/particles/fireflies/swarm/ripples follow the pointer.",
+    "Every scene accepts speed (number) and autoplay (bool); shader scenes also accept quality (0.2-1, or omit for automatic) and most accept exposure and colors (hex[]).",
+    "Most scenes respond to the pointer. Pass interactive:false to stop that.",
     "Respects prefers-reduced-motion (renders one static frame). One shared rAF loop; auto-pauses off-screen.",
   ],
   cssClasses: CSS_CLASSES,
@@ -190,6 +126,11 @@ const manifest = {
     how: "Loaded on demand by dynamic import the first time one of these scenes mounts; nothing is requested otherwise. Pass { threeUrl } to point elsewhere, or call Galaxy.useThree(THREE) to skip the network. If it cannot load, the scene paints a still poster instead of an empty box.",
   },
   animations: animations,
+  classic: {
+    file: "galaxy.classic.js",
+    how: "Scenes from before 4.0 that were not redrawn. Load after galaxy.js, or call require('galaxyjs/classic')(Galaxy).",
+    names: classicNames,
+  },
   components: COMPONENTS,
 };
 
