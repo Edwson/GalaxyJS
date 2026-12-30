@@ -1,8 +1,7 @@
-# GalaxyJS v3 — API Reference
+# GalaxyJS 4 API reference
 
-A zero-dependency cosmic **animation** + **UI component** library. One unified
-entry point: `Galaxy.create()`. Works as a plain `<script>`, via CommonJS, and
-through bundlers.
+Everything starts from `Galaxy.create()`. Works as a plain `<script>`, through
+CommonJS, and in bundlers.
 
 - [Installation](#installation)
 - [Quick start](#quick-start)
@@ -30,8 +29,8 @@ through bundlers.
 **CDN:**
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.css" />
-<script src="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.js"></script>
+<link rel="stylesheet" href="https://edwson.github.io/GalaxyJS/galaxy.css" />
+<script src="https://edwson.github.io/GalaxyJS/galaxy.js"></script>
 ```
 
 **npm:**
@@ -50,9 +49,9 @@ import "galaxyjs/galaxy.css";
 ## Quick start
 
 ```js
-const bg = Galaxy.create("nebula", "#hero", {
+const bg = Galaxy.create("supernova", "#hero", {
   speed: 1.2,
-  colors: ["#7c5cff", "#22d3ee", "#f472b6"],
+  colors: ["#ff4a22", "#36c9d6", "#a9c6ff"],
 });
 
 // later
@@ -91,58 +90,43 @@ is sized automatically; the canvas tracks it via `ResizeObserver`.
 
 ### Built-in animations & options
 
-Every animation accepts `speed` (multiplier, default `1`), `colors` (hex array),
-and `background` (hex, for trail-based effects). Animation-specific keys:
+Every scene accepts `speed` (default `1`). Shader scenes also accept `quality`: a
+fixed render scale from `0.2` to `1`, or leave it out and the scene adapts to the
+machine. Most accept `exposure`, `colors` and `interactive` (default `true`).
 
-| Type             | Description                          | Key options                                  |
-| ---------------- | ------------------------------------ | -------------------------------------------- |
-| `starfield`      | Drifting parallax stars with twinkle | `count` (160)                                |
-| `warp`           | Hyperspace streaks from center       | `count` (220)                                |
-| `blackHole`      | Accretion disk + lensing glow        | `radius` (0.18), `particles` (220)           |
-| `nebula`         | Drifting layered gas clouds          | `count` (7)                                  |
-| `spiral`         | Rotating logarithmic galaxy arms     | `stars` (600), `arms` (3)                    |
-| `meteors`        | Diagonal shooting stars              | `count` (18), `angle` (28), `stars` (true)   |
-| `constellation`  | Connected network, reacts to pointer | `count` (90), `link` (130), `interactive`    |
-| `particles`      | Cursor repel / attract field         | `count` (120), `mode` ("repel" \| "attract") |
-| `aurora`         | Flowing ribbons of light             | `bands` (4)                                  |
-| `wormhole`       | Receding tunnel of rings             | `rings` (26)                                 |
-| `orbits`         | Planets circling a star              | `bodies` (6)                                 |
-| `pulsar`         | Rhythmic expanding rings             | `waves` (4)                                  |
-| `gradient`       | Animated mesh-gradient backdrop      | `colors`                                     |
-| `fireflies`      | Wandering glow that breathes         | `count` (60), `interactive`                  |
-| `matrix`         | Falling digital rain                 | `font` (16), `glyphs`                         |
-| `plasma`         | Smooth flowing color field           | `scale` (1)                                  |
-| `fireworks`      | Launching shells that burst          | `rate` (1), `gravity` (0.12)                 |
-| `snow`           | Drifting snowfall with wind          | `count` (200), `wind` (0.4)                  |
-| `waves`          | Layered ocean of sine waves          | `layers` (4), `amplitude` (26)               |
-| `dna`            | Rotating double helix                | `points` (36)                                |
-| `lightning`      | Branching bolts that flash           | `speed`                                      |
-| `ripples`        | Expanding rings (auto + pointer)     | `interactive`                                |
-| `comets`         | Glowing comets with trailing tails   | `count` (4), `stars` (true)                  |
-| `confetti`       | Celebratory falling paper            | `rate` (1), `gravity` (0.08)                 |
-| `bubbles`        | Gentle rising bubbles                | `count` (42)                                 |
-| `fog`            | Drifting layered mist                | `layers` (7)                                 |
-| `grid`           | Synthwave perspective floor          | `lines` (16)                                 |
-| `rain`           | Angled rainfall                      | `count` (300), `angle` (14)                  |
-| `vortex`         | Particles spiralling into the core   | `count` (240)                                |
-| `sparkle`        | Twinkling glints                     | `count` (54)                                 |
-| `tunnel`         | Neon polygon tunnel                  | `rings` (20), `sides` (6)                    |
-| `swarm`          | Flocking boids (reacts to pointer)   | `count` (64), `interactive`                  |
-| `ribbons`        | Flowing silk ribbons                 | `count` (5)                                  |
-| `flowfield`      | Particles following a flow field     | `count` (600), `scale` (1)                   |
-| `globe`          | Rotating dotted sphere               | `count` (320)                                |
-| `heartbeat`      | ECG monitor sweep                    | `bpm` (1)                                    |
-| `equalizer`      | Audio frequency bars                 | `bars` (32)                                  |
-| `clock`          | Luminous analog clock (real time)    | `colors`                                     |
-| `rays`           | Rotating volumetric light rays       | `count` (14)                                 |
-| `radar`          | Sweeping radar with blips            | `blips` (7)                                  |
-| `embers`         | Rising fire sparks                   | `count` (120)                                |
-| `typewriter`     | Typing text effect                   | `text` (string[]), `font` (auto)             |
-| `spirograph`     | Evolving hypotrochoid curves         | `colors`                                     |
+| Scene | What it draws | Its own options |
+| --- | --- | --- |
+| `starfield` | The Milky Way edge on, with dust lanes, red hydrogen regions and stars in true blackbody colours | `twinkle` (1) |
+| `warp` | Stars stretched past the window, bluer ahead and redder behind | `stretch` (1), `density` (1) |
+| `aurora` | Aurora curtains marched through altitude, green low down and red higher up, reflected in a lake | `height` (1) |
+| `starSurface` | A star in hydrogen light: fibrils, dark filaments, bright active regions and prominences | `activity` (1) |
+| `atmosphere` | Orbital sunrise with Rayleigh and Mie scattering, clouds and city lights | `haze` (1), `clouds` (1) |
+| `lensing` | A galaxy cluster bending the galaxies behind it into arcs; the pointer carries the cluster | `mass` (1), `density` (1) |
+| `protoplanetary` | A flared disk around a young star, with gaps and wakes where planets are forming | `tilt` (1.05) |
+| `eclipse` | Totality with a threaded corona, prominences and a diamond ring | `corona` (1) |
+| `supernova` | A supernova remnant: hydrogen filaments outside, ionised oxygen inside | `density` (1) |
+| `pulsar` | A neutron star with dipole field lines and two sweeping beams | `spin` (1), `tilt` (0.62) |
+| `comets` | One comet with a straight gas tail and a curved dust tail | `tail` (1) |
+| `wormhole` | Light traced through a wormhole throat to another sky | `throat` (1) |
+| `inspiral` | Two compact masses spiralling in, with gravitational waves drawn on a surface | `amplitude` (1) |
+| `oscilloscope` | Slowly changing Lissajous curves on a phosphor screen | none of its own |
+| `volumetricNebula` | Raymarched gas with Beer-Lambert absorption and Henyey-Greenstein scattering | `density` (1), `absorption` (1), `anisotropy` (0.6) |
+| `dustLanes` | Interstellar dust with self-shadowing, silhouetted against a luminous field | `density` (1), `shadowSteps` (4), `extinction` (1) |
+| `starForge` | Seed star systems that condense out of collapsing clouds | `maxSystems` (4), `formation` (1) |
+| `relativisticJets` | Twin relativistic jets from a spinning black hole and its torus | `beta` (0.96), `tilt` (0.75), `knots` (6) |
+| `eventHorizon` | Schwarzschild black hole ray-traced in curved spacetime, with Doppler beaming | `spin` (1), `tilt` (0.42), `diskInner` (2.6), `diskOuter` (9), `steps` (220) |
+| `molecularCloud` | Raymarched 3D volume lit from within by an embedded protostar | `res` (128), `steps` (64), `density` (9), `shadow` (2.6), `emission` (1.35), `forward` (0.62), `spin` (0.13), `churn` (0.3), `distance` (2.02) |
+| `spiralForge` | 340,000 GPU-instanced stars on differential-rotation orbits | `stars` (340000), `arms` (2), `pitch` (0.5), `spin` (1), `bulge` (0.26), `thickness` (1), `tilt` (36), `size` (1), `tint` (0.34) |
+| `ringedWorld` | Gas giant with Rayleigh atmosphere and mutual ring/planet shadowing | `bands` (9), `ringInner` (1.34), `ringOuter` (2.44), `ringTau` (0.74), `spin` (0.055), `sunElev` (15.5), `haze` (0.34), `sun` (4), `distance` (4.55) |
+| `gravitySim` | GPGPU leapfrog N-body: two interacting disks with tidal tails | `grid` (160), `mass` (9000), `separation` (40), `eccentricity` (0.45), `softening` (2.2), `pointSize` (1), `glow` (1), `bloom` (0.45) |
+
+Another 63 scenes from before 4.0 are in `galaxy.classic.js`. Load it after
+`galaxy.js`, or call `require("galaxyjs/classic")(Galaxy)`:
+`blackHole`, `nebula`, `spiral`, `meteors`, `constellation`, `particles`, `orbits`, `gradient`, `fireflies`, `matrix`, `plasma`, `fireworks`, `snow`, `waves`, `dna`, `lightning`, `ripples`, `confetti`, `bubbles`, `fog`, `grid`, `rain`, `vortex`, `sparkle`, `tunnel`, `swarm`, `ribbons`, `flowfield`, `globe`, `heartbeat`, `equalizer`, `clock`, `rays`, `radar`, `embers`, `typewriter`, `spirograph`, `quasar`, `starcluster`, `cosmicWeb`, `corona`, `galaxyMerge`, `lattice`, `moire`, `starburst`, `pillars`, `ionstorm`, `stardust`, `orrery`, `bokeh`, `magnetosphere`, `accretionDisk`, `nBody`, `tidalStream`, `spectrograph`, `transitCurve`, `waterfall`, `hrDiagram`, `pulsarTiming`, `gravityWell`, `nebulaPaint`, `solarWind`, `starGlare`.
 
 ```js
 Galaxy.list();            // -> ["starfield", "warp", ...]
-Galaxy.defaults("nebula"); // -> { count: 7, speed: 1, colors: [...], ... }
+Galaxy.defaults("aurora"); // -> { speed: 1, exposure: 1, height: 1, colors: [...], ... }
 ```
 
 ### Declarative (data attributes)
@@ -205,20 +189,20 @@ which: `"2d"`, `"webgl2"` or `"three"`.
 
 | Tier | Count | Needs | If unavailable |
 |---|---|---|---|
-| `2d` | 72 | nothing | — |
-| `webgl2` | 8 | a WebGL2 context | paints a still 2D poster |
-| `three` | 6 | three.js, **loaded on demand** | paints a still poster |
+| `2d` | 2 | nothing | — |
+| `webgl2` | 16 | a WebGL2 context | paints a still 2D poster |
+| `three` | 5 | three.js, **loaded on demand** | paints a still poster |
 
 Canvas 2D is the default and the fallback. **The library has zero *required*
-dependencies** — nothing is fetched unless you mount one of the six three.js scenes.
+dependencies** — nothing is fetched unless you mount one of the five three.js scenes.
 
 ### The optional three.js tier
 
-`eventHorizon`, `molecularCloud`, `spiralForge`, `ringedWorld`, `gravitySim` and
-`starGlare` need a scene graph, a real 3D volume, GPU-resident simulation state or a
+`eventHorizon`, `molecularCloud`, `spiralForge`, `ringedWorld` and
+`gravitySim` need a scene graph, a real 3D volume, GPU-resident simulation state or a
 multi-pass post-processing chain. They declare `renderer: "three"`, and three.js is
 fetched by dynamic `import()` the first time one of them mounts — **once per page,
-shared by all six**. If it cannot load, the surface paints a still poster instead of
+shared by all five**. If it cannot load, the surface paints a still poster instead of
 an empty box, exactly as the WebGL2 tier degrades.
 
 ```js
@@ -239,20 +223,38 @@ Galaxy.create("spiralForge", "#hero", { threeUrl: "/vendor/three.module.js" });
 if (Galaxy.rendererOf(name) !== "three") Galaxy.create(name, "#hero");
 ```
 
-Writing your own three scene works the same way as any other animation, except that
-`scene(THREE, host)` runs once three.js has arrived and gets the namespace:
+### Writing a scene with the kit
+
+`Galaxy.extend(fn)` hands you the helpers the built-in scenes use:
 
 ```js
-Galaxy.register("myScene", {
-  renderer: "three",
-  defaults: { spin: 1 },
-  scene(T, host) {
-    const renderer = new T.WebGLRenderer({ canvas: host.canvas, context: host.gl });
-    /* ... */
-    return { draw(t, dt) { /* ... */ }, resize(w, h) { /* ... */ }, destroy() { /* ... */ } };
-  },
+Galaxy.extend((kit) => {
+  kit.registerShader("dawn", {
+    defaults: { glow: 1 },
+    uniforms: (o) => ({ uGlow: o.glow }),   // read every frame
+    staticTime: 6,                          // the frame shown under reduced motion
+    fragment: kit.glsl + `void main() {
+      vec2 p = view();
+      vec3 col = stars(normalize(vec3(p, -1.0)), 1.0);
+      col += bb(4200.0) * uGlow * 0.02 / (dot(p, p) + 0.02);
+      fragColor = vec4(tone(col), 1.0);
+    }`,
+  });
+
+  kit.registerThree("mine", {
+    rebuild: ["colors"],                    // options that need the scene rebuilt
+    scene(THREE, host) {
+      const renderer = kit.threeRenderer(THREE, host);
+      return { draw(t, dt) {}, resize(w, h) {}, update(opts) {}, destroy() {} };
+    },
+  });
 });
 ```
+
+In `kit.glsl`: `view()` screen position, `ptr()` pointer, `stars(dir, density)`,
+`milky(dir, px)`, `n3` noise, `fbm(p, octaves)`, `ridge(p, octaves)`,
+`bb(kelvin)` blackbody colour, `hg(cos, g)` scattering, `sph(origin, dir, r)`
+ray and sphere, `rot(angle)`, and `tone(col)` tone mapping with dither.
 
 Never call `forceContextLoss()` in `destroy()`: a canvas hands back the same context
 object forever, so losing it poisons every later mount on that canvas.
@@ -267,7 +269,7 @@ Components are styled by `galaxy.css` (classes are prefixed `gx-`) and wired by
 ### Toast
 
 ```js
-Galaxy.toast("Star saved ✨", { type: "success", duration: 3000, position: "top-right" });
+Galaxy.toast("Star saved", { type: "success", duration: 3000, position: "top-right" });
 ```
 
 `type`: `success | warning | danger | info`. `position`: `top-right`,
@@ -277,7 +279,7 @@ Galaxy.toast("Star saved ✨", { type: "success", duration: 3000, position: "top
 
 ```js
 const m = Galaxy.modal({
-  title: "Welcome 🚀",
+  title: "Welcome",
   body: "Created with one call.",
   actions: [
     { label: "Cancel", variant: "ghost" },
