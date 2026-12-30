@@ -141,14 +141,14 @@ Or go fully declarative — no JS needed:
 ### CDN
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/galaxyjs@3/galaxy.min.css" />
-<script src="https://unpkg.com/galaxyjs@3/galaxy.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.css" />
+<script src="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.js"></script>
 ```
 
 ### npm
 
 ```bash
-npm install galaxyjs
+npm install github:Edwson/GalaxyJS
 ```
 
 ```js
@@ -277,7 +277,7 @@ Add it to any MCP client (e.g. Claude Desktop):
 ```json
 {
   "mcpServers": {
-    "galaxyjs": { "command": "npx", "args": ["-y", "galaxyjs-mcp"] }
+    "galaxyjs": { "command": "npx", "args": ["-y", "--package=github:Edwson/GalaxyJS", "galaxyjs-mcp"] }
   }
 }
 ```

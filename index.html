@@ -375,7 +375,7 @@ one line of code.</h1>
         <div class="gx-row" style="gap:20px">
           <div class="gx-ring" style="--gx-value:72"><span class="gx-ring__label">72%</span></div>
           <div class="gx-stack">
-            <button class="gx-btn gx-btn--accent" data-gx-copy="npm install galaxyjs">Copy install</button>
+            <button class="gx-btn gx-btn--accent" data-gx-copy="npm install github:Edwson/GalaxyJS">Copy install</button>
             <div><span class="gx-kbd">⌘</span> <span class="gx-kbd">K</span> to search</div>
           </div>
         </div>
@@ -423,14 +423,14 @@ one line of code.</h1>
         <div class="gx-card">
           <div class="gx-row" style="justify-content:space-between"><h3 style="margin:0">CDN</h3><span class="gx-badge">no download</span></div>
           <pre class="code">&lt;link rel="stylesheet"
-  href="https://unpkg.com/galaxyjs@3/galaxy.css"&gt;
+  href="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.css"&gt;
 &lt;script
-  src="https://unpkg.com/galaxyjs@3/galaxy.js"&gt;&lt;/script&gt;</pre>
+  src="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.js"&gt;&lt;/script&gt;</pre>
         </div>
 
         <div class="gx-card">
           <div class="gx-row" style="justify-content:space-between"><h3 style="margin:0">npm / ESM</h3><span class="gx-badge">bundlers</span></div>
-          <pre class="code"><span class="c">npm install galaxyjs</span>
+          <pre class="code"><span class="c">npm install github:Edwson/GalaxyJS</span>
 
 <span class="k">import</span> Galaxy <span class="k">from</span> <span class="s">"galaxyjs"</span>;
 <span class="k">import</span> <span class="s">"galaxyjs/galaxy.css"</span>;
@@ -467,7 +467,7 @@ Galaxy.<span class="k">create</span>(<span class="s">"nebula"</span>, <span clas
   <span class="s">"mcpServers"</span>: {
     <span class="s">"galaxyjs"</span>: {
       <span class="s">"command"</span>: <span class="s">"npx"</span>,
-      <span class="s">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"galaxyjs-mcp"</span>]
+      <span class="s">"args"</span>: [<span class="s">"-y"</span>, <span class="s">"--package=github:Edwson/GalaxyJS"</span>, <span class="s">"galaxyjs-mcp"</span>]
     }
   }
 }</pre>
@@ -486,7 +486,7 @@ Galaxy.<span class="k">create</span>(<span class="s">'nebula'</span>, <span clas
           </div>
         </div>
         <div class="gx-row gx-row--wrap" style="margin-top:14px; gap:10px;">
-          <button class="gx-btn gx-btn--ghost gx-btn--sm" data-gx-copy='{ "mcpServers": { "galaxyjs": { "command": "npx", "args": ["-y", "galaxyjs-mcp"] } } }' data-gx-copy-msg="MCP config copied">Copy MCP config</button>
+          <button class="gx-btn gx-btn--ghost gx-btn--sm" data-gx-copy='{ "mcpServers": { "galaxyjs": { "command": "npx", "args": ["-y", "--package=github:Edwson/GalaxyJS", "galaxyjs-mcp"] } } }' data-gx-copy-msg="MCP config copied">Copy MCP config</button>
           <a class="gx-btn gx-btn--subtle gx-btn--sm" href="docs/API.md" target="_blank" rel="noopener">API reference →</a>
         </div>
       </div>

@@ -12,10 +12,10 @@
 
 ## Install
 ```
-<link rel="stylesheet" href="https://unpkg.com/galaxyjs@3/galaxy.min.css">
-<script src="https://unpkg.com/galaxyjs@3/galaxy.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.css">
+<script src="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.js"></script>
 ```
-npm: `npm install galaxyjs` → `import Galaxy from "galaxyjs"; import "galaxyjs/galaxy.css";`
+npm: `npm install github:Edwson/GalaxyJS` → `import Galaxy from "galaxyjs"; import "galaxyjs/galaxy.css";`
 
 ## Use in one line
 ```
@@ -39,6 +39,6 @@ CSS classes: gx-btn, gx-card, gx-alert, gx-banner, gx-badge, gx-chip, gx-table, 
 ## Machine-readable & MCP
 - Full API as compact JSON: [/galaxy.manifest.json](galaxy.manifest.json)
 - API reference: [/docs/API.md](docs/API.md)
-- MCP server: `npx -y galaxyjs-mcp` — tools: `galaxy_quickstart`, `galaxy_list`, `galaxy_get`, `galaxy_snippet`
+- MCP server: `npx -y --package=github:Edwson/GalaxyJS galaxyjs-mcp` — tools: `galaxy_quickstart`, `galaxy_list`, `galaxy_get`, `galaxy_snippet`
 
 Notes: respects `prefers-reduced-motion` (renders one static frame); a single shared requestAnimationFrame loop; surfaces auto-pause off-screen; HiDPI-aware. MIT © Ed Chen (https://www.edwson.com).
