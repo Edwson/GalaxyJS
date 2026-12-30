@@ -447,20 +447,21 @@
     };
 
     var instance = setup(host);
-    var scales = def.renderer === "webgl2" && !!gl, autoScale = 1, slow = 0, seen = 0;
+    // Pixels each tier may draw per frame. A 2D scene keeps its size once set,
+    // because resizing clears the trails it is made of.
+    var budget = def.renderer === "three" ? 3.7e6 : 2.1e6;
+    var scales = !!gl, autoScale = 1, slow = 0, seen = 0;
 
     function resize() {
       var r = el.getBoundingClientRect();
       host.width = Math.max(1, Math.round(r.width));
       host.height = Math.max(1, Math.round(r.height));
       host.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (scales) {
-        // Shaders cost by the pixel. Start under a sane budget, then let the
-        // frame timer below trade resolution for smoothness.
-        var q = typeof opts.quality === "number" ? clamp(opts.quality, 0.2, 1) : autoScale *
-          Math.min(1, Math.sqrt(2.1e6 / (host.width * host.height * host.dpr * host.dpr)));
-        host.dpr *= q;
-      }
+      // Scenes cost by the pixel. Start under a sane budget, then let the
+      // frame timer below trade resolution for smoothness.
+      var q = typeof opts.quality === "number" ? clamp(opts.quality, 0.2, 1) : autoScale *
+        Math.min(1, Math.sqrt(budget / (host.width * host.height * host.dpr * host.dpr)));
+      host.dpr *= q;
       canvas.width = Math.round(host.width * host.dpr);
       canvas.height = Math.round(host.height * host.dpr);
       canvas.style.width = host.width + "px";

@@ -19,7 +19,7 @@ Fewer scenes, drawn better.
 ### Added
 - `Galaxy.extend(kit => …)` with `kit.glsl`: the noise, starfield, blackbody and tone-mapping
   functions the built-in scenes use.
-- Shader scenes adapt their resolution to the machine. `quality` fixes it instead.
+- WebGL scenes adapt their resolution to the machine, and every scene has a pixel budget. `quality` fixes it instead.
 - three.js scenes rebuild when an option that is baked into them changes, such as `colors` or `arms`.
 ### Fixed
 - Changing `speed` on a redrawn scene no longer makes it jump.

@@ -77,7 +77,7 @@ There are 23. All of them accept `speed`. Most accept `exposure` and `colors`.
 
 - **Size.** 44 kB compressed for the script and stylesheet. No required dependencies.
 - **three.js.** Five scenes need it: `eventHorizon`, `molecularCloud`, `spiralForge`, `ringedWorld`, `gravitySim`. It loads the first time one of them is mounted and never otherwise. Supply your own copy with `Galaxy.useThree(THREE)`.
-- **Slow machines.** Shader scenes time their own frames and lower their resolution until they run smoothly. Pass `quality: 1` (or any value from 0.2) to fix it instead.
+- **Slow machines.** WebGL scenes time their own frames and lower their resolution until they run smoothly. Pass `quality: 1` (or any value from 0.2) to fix it instead.
 - **Off screen.** Scenes stop when they scroll out of view. One animation loop serves the whole page.
 - **Reduced motion.** Visitors who ask for less movement get one still frame.
 - **No WebGL 2.** The scene becomes a still gradient.
