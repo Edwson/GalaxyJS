@@ -495,7 +495,10 @@
         var raw = (now - last) / 1000;
         var dt = Math.min(0.05, raw);
         last = now;
-        if (scales && typeof opts.quality !== "number" && raw < 0.5 && ++seen > 8) {
+        // A covered window is throttled to a few frames a second. That is the
+        // browser saving power, not a slow machine, so it does not count.
+        if (scales && typeof opts.quality !== "number" && raw < 0.5 &&
+            (raw < 0.2 || document.hasFocus()) && ++seen > 8) {
           slow = slow * 0.94 + raw * 0.06;
           if (seen > 45 && slow > 0.026 && autoScale > 0.4) {
             autoScale *= 0.8; seen = 0; slow = 0; resize();
