@@ -90,7 +90,7 @@ is sized automatically; the canvas tracks it via `ResizeObserver`.
 
 ### Built-in animations & options
 
-Every scene accepts `speed` (default `1`). Shader scenes also accept `quality`: a
+Every scene accepts `speed` (default `1`). All scenes accept `quality`: a
 fixed render scale from `0.2` to `1`, or leave it out and the scene adapts to the
 machine. Most accept `exposure`, `colors` and `interactive` (default `true`).
 
