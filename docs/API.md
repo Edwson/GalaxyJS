@@ -30,14 +30,14 @@ through bundlers.
 **CDN:**
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/galaxyjs@3/galaxy.css" />
-<script src="https://unpkg.com/galaxyjs@3/galaxy.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.css" />
+<script src="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.js"></script>
 ```
 
 **npm:**
 
 ```bash
-npm install galaxyjs
+npm install github:Edwson/GalaxyJS
 ```
 
 ```js
@@ -360,7 +360,7 @@ Interactive; fires `gx:change` with `{ value }`.
 ### Copy to clipboard
 
 ```html
-<button data-gx-copy="npm install galaxyjs">Copy</button>
+<button data-gx-copy="npm install github:Edwson/GalaxyJS">Copy</button>
 <!-- or copy another element's value/text -->
 <button data-gx-copy-target="#field" data-gx-copy-msg="Copied!">Copy field</button>
 ```
