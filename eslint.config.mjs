@@ -2,12 +2,12 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['node_modules/**', 'galaxy.min.js', 'galaxy.min.css', 'docs/**', 'index.html'] },
+  { ignores: ['node_modules/**', 'galaxy.min.js', 'galaxy.min.css', 'galaxy.classic.min.js', 'docs/**', 'index.html'] },
   js.configs.recommended,
 
   // The runtime — UMD (assigns the global Galaxy, also CommonJS-loadable).
   {
-    files: ['galaxy.js'],
+    files: ['galaxy.js', 'galaxy.classic.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',
@@ -22,6 +22,8 @@ export default [
       'no-fallthrough': 'warn'
     }
   },
+
+  { files: ['site/*.js'], languageOptions: { ecmaVersion: 2022, sourceType: 'script', globals: { ...globals.browser, Galaxy: 'readonly' } } },
 
   // ESM tooling: MCP server, build, tests.
   {

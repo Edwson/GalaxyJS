@@ -47,8 +47,8 @@ try {
   const filtered = sc(await client.callTool({ name: 'galaxy_list', arguments: { kind: 'animations', query: 'star' } }));
   ok(filtered.animations.length >= 1 && !filtered.components, 'galaxy_list filters by kind + query');
 
-  const get = sc(await client.callTool({ name: 'galaxy_get', arguments: { name: 'nebula' } }));
-  ok(get.type === 'animation' && get.options && /Galaxy\.create\('nebula'/.test(get.usage), 'galaxy_get returns a full animation contract + usage');
+  const get = sc(await client.callTool({ name: 'galaxy_get', arguments: { name: 'aurora' } }));
+  ok(get.type === 'animation' && get.options && /Galaxy\.create\('aurora'/.test(get.usage), 'galaxy_get returns a full animation contract + usage');
 
   const snipHtml = await client.callTool({ name: 'galaxy_snippet', arguments: { type: 'warp', format: 'html', target: '#hero' } });
   const snipText = snipHtml.content[0].text;

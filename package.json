@@ -1,7 +1,7 @@
 {
   "name": "galaxyjs",
-  "version": "3.4.0",
-  "description": "GalaxyJS v3 'Deep Field' — a cosmic animation & UI component library with zero required dependencies. One unified API (Galaxy.create), 86 canvas & WebGL2 animations (six of them optional three.js scenes), themeable UI components, full accessibility & reduced-motion support.",
+  "version": "4.0.0",
+  "description": "Space scenes for the web: 23 canvas, WebGL2 and optional three.js scenes behind one call (Galaxy.create), plus a small themeable set of interface parts. Zero required dependencies.",
   "main": "galaxy.js",
   "module": "galaxy.js",
   "types": "galaxy.d.ts",
@@ -10,6 +10,7 @@
   "style": "galaxy.css",
   "sideEffects": [
     "galaxy.js",
+    "galaxy.classic.js",
     "*.css"
   ],
   "exports": {
@@ -19,6 +20,7 @@
       "require": "./galaxy.js",
       "default": "./galaxy.js"
     },
+    "./classic": "./galaxy.classic.js",
     "./css": "./galaxy.css",
     "./galaxy.css": "./galaxy.css"
   },
@@ -118,6 +120,8 @@
   "files": [
     "galaxy.js",
     "galaxy.min.js",
+    "galaxy.classic.js",
+    "galaxy.classic.min.js",
     "galaxy.css",
     "galaxy.min.css",
     "galaxy.d.ts",

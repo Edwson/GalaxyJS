@@ -8,16 +8,37 @@ export as namespace Galaxy;
 export type AnimationType =
   | "starfield"
   | "warp"
+  | "aurora"
+  | "starSurface"
+  | "atmosphere"
+  | "lensing"
+  | "protoplanetary"
+  | "eclipse"
+  | "supernova"
+  | "pulsar"
+  | "comets"
+  | "wormhole"
+  | "inspiral"
+  | "oscilloscope"
+  | "volumetricNebula"
+  | "dustLanes"
+  | "starForge"
+  | "relativisticJets"
+  | "eventHorizon"
+  | "molecularCloud"
+  | "spiralForge"
+  | "ringedWorld"
+  | "gravitySim";
+
+/** Scenes from before 4.0, available once galaxy.classic.js is loaded. */
+export type ClassicType =
   | "blackHole"
   | "nebula"
   | "spiral"
   | "meteors"
   | "constellation"
   | "particles"
-  | "aurora"
-  | "wormhole"
   | "orbits"
-  | "pulsar"
   | "gradient"
   | "fireflies"
   | "matrix"
@@ -28,7 +49,6 @@ export type AnimationType =
   | "dna"
   | "lightning"
   | "ripples"
-  | "comets"
   | "confetti"
   | "bubbles"
   | "fog"
@@ -49,11 +69,9 @@ export type AnimationType =
   | "embers"
   | "typewriter"
   | "spirograph"
-  | "supernova"
   | "quasar"
   | "starcluster"
   | "cosmicWeb"
-  | "eclipse"
   | "corona"
   | "galaxyMerge"
   | "lattice"
@@ -63,18 +81,11 @@ export type AnimationType =
   | "ionstorm"
   | "stardust"
   | "orrery"
-  | "oscilloscope"
   | "bokeh"
-  | "lensing"
+  | "magnetosphere"
   | "accretionDisk"
   | "nBody"
   | "tidalStream"
-  | "inspiral"
-  | "volumetricNebula"
-  | "starSurface"
-  | "atmosphere"
-  | "dustLanes"
-  | "protoplanetary"
   | "spectrograph"
   | "transitCurve"
   | "waterfall"
@@ -83,16 +94,7 @@ export type AnimationType =
   | "gravityWell"
   | "nebulaPaint"
   | "solarWind"
-  | "starForge"
-  | "relativisticJets"
-  /* three.js tier — optional dependency, loaded on demand */
-  | "eventHorizon"
-  | "molecularCloud"
-  | "spiralForge"
-  | "ringedWorld"
-  | "gravitySim"
-  | "starGlare"
-  | "magnetosphere";
+  | "starGlare";
 
 /** A CSS selector string or an existing element. */
 export type Target = string | HTMLElement;
@@ -109,6 +111,10 @@ export interface AnimationOptions {
   trail?: boolean;
   /** Track the pointer and react to it (constellation/particles). */
   interactive?: boolean;
+  /** Brightness, on scenes that support it. Default: 1. */
+  exposure?: number;
+  /** Shader scenes: fixed render scale from 0.2 to 1. Omit to adapt to the machine. */
+  quality?: number;
   /** Start automatically on create. Default: true. */
   autoplay?: boolean;
   /**

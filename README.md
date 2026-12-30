@@ -1,151 +1,34 @@
-# 🌌 GalaxyJS
+# GalaxyJS
 
-**The universe, one line of code.**
+Space scenes for the web. Load one file, name a scene, and it draws behind your page.
 
-A cosmic **animation** + **UI component** library with **zero required
-dependencies**. Beautiful canvas backdrops, a themeable UI kit, and a single
-unified API — no build step, no framework, ~20&nbsp;kB gzipped.
+[**Open the live viewer**](https://edwson.github.io/GalaxyJS/)
 
-Six of the 86 animations are three.js scenes. three.js is **optional and lazily
-loaded**: nothing is requested unless you mount one of those six, and if it
-cannot load they paint a still poster instead of an empty box.
+[![Ringed world](site/shots/ringedWorld.webp)](https://edwson.github.io/GalaxyJS/#ringedWorld)
 
-[![CI](https://github.com/Edwson/GalaxyJS/actions/workflows/ci.yml/badge.svg)](https://github.com/Edwson/GalaxyJS/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![Required dependencies](https://img.shields.io/badge/required%20dependencies-0-7c5cff)
-![Optional](https://img.shields.io/badge/optional-three.js-22d3ee)
-![Version](https://img.shields.io/badge/version-3.4-22d3ee)
+| Event horizon | Aurora | Star surface |
+| --- | --- | --- |
+| [![](site/shots/eventHorizon.webp)](https://edwson.github.io/GalaxyJS/#eventHorizon) | [![](site/shots/aurora.webp)](https://edwson.github.io/GalaxyJS/#aurora) | [![](site/shots/starSurface.webp)](https://edwson.github.io/GalaxyJS/#starSurface) |
 
-> Live demo: https://edwson.github.io/GalaxyJS/ (mirror: https://edwson.com/GalaxyJS/) · Open [`index.html`](index.html) locally for the interactive playground.
-
----
-
-## ✨ What's new in v3.4 "Optics"
-
-**Six new animations (80 → 86) and an optional three.js tier.**
-
-These six needed something the canvas and fragment-shader tiers genuinely cannot give: a scene
-graph, a real 3D volume, GPU-resident simulation state, or a multi-pass post-processing chain.
-So they declare `renderer: "three"`, and the library loads three.js **on demand, by dynamic
-import, the first time one of them mounts** — once per page, shared across all six. A page that
-never uses one downloads nothing extra.
-
-- **`eventHorizon`** — a Schwarzschild black hole *solved*, not painted. Every pixel's photon is
-  integrated through curved spacetime (`d²u/dφ² = -u + 3/2·rs·u²`), so the photon ring, the
-  Einstein ring of the background stars, and the far side of the disk bent up over the top all
-  fall out of the geodesics. The disk carries relativistic Doppler shift and beaming (I ∝ δ⁴) —
-  the bright/dim asymmetry is physics, not a gradient.
-- **`molecularCloud`** — a genuine 128³ `Data3DTexture` raymarched in the volume's own local
-  space, lit from within by an embedded protostar with Beer–Lambert extinction along a secondary
-  shadow ray and a Henyey–Greenstein phase function. Rotating it gives real parallax and
-  self-occlusion, which is exactly what a 2D noise field cannot do.
-- **`spiralForge`** — 340,000 stars in one draw call. Each orbit is integrated *in the vertex
-  shader* against a flat rotation curve, so there is no per-frame CPU work at all; because ω
-  varies with radius the density-wave arms shear over time. Colour comes from a blackbody locus
-  driven by a mass–temperature relation, so rare hot O/B stars burn blue in the arms.
-- **`ringedWorld`** — a gas giant with Rayleigh single scattering (blue limb, warm reddened
-  terminator) and **mutual shadowing**: the rings cast a real shadow onto the planet, carrying
-  their own Cassini-division gaps as bright lines across the disk, and the planet casts a real
-  shadow back onto the rings.
-- **`gravitySim`** — true GPGPU. Particle state lives in float render targets and never returns
-  to the CPU; a kick–drift (symplectic leapfrog) integrator keeps the disks stable instead of
-  unwinding. Two attractors on an eccentric Kepler orbit raise real tidal bridges and tails at
-  every pericentre. The pointer becomes a third mass.
-- **`starGlare`** — a hand-rolled HDR chain (no addons): bright pass → progressive
-  downsample/upsample bloom → anamorphic streak → lateral chromatic aberration → filmic tonemap.
-  A star's glare blooms and flares as an occluder slides across it.
+## Start
 
 ```html
-<div id="hole" style="height:70vh"></div>
-<script>Galaxy.create('eventHorizon', '#hole', { tilt: 0.42 });</script>
-```
+<link rel="stylesheet" href="https://edwson.github.io/GalaxyJS/galaxy.min.css" />
+<script src="https://edwson.github.io/GalaxyJS/galaxy.min.js"></script>
 
-Bring your own copy to skip the network entirely:
-
-```js
-import * as THREE from "three";
-Galaxy.useThree(THREE);            // now nothing is fetched
-Galaxy.create("spiralForge", "#hero", { stars: 400000 });
-```
-
-`Galaxy.rendererOf(name)` reports `"2d"`, `"webgl2"` or `"three"` if you want to
-check before mounting.
-
----
-
-## v3.3 "Deep Field"
-
-**Twenty new animations (60 → 80) and a WebGL2 tier — with no new dependencies.**
-
-Canvas 2D is still the default renderer and the fallback. Eight of the new animations declare
-`renderer: "webgl2"` and a hand-written GLSL fragment shader; a shared `registerShader` helper
-gives them the same lifecycle every 2D animation already gets — DPR-clamped resize, pointer
-input, off-screen suspension, and a single still frame under `prefers-reduced-motion`. Geometry is
-one full-screen triangle generated from `gl_VertexID`, so there is nothing to allocate and nothing
-to leak. **If WebGL2 is unavailable the surface renders a 2D poster instead of an empty canvas.**
-
-- **Relativistic & gravitational** — `lensing` (Schwarzschild deflection and the Einstein ring),
-  `accretionDisk` (Doppler beaming + gravitational redshift), `nBody`, `tidalStream`, `inspiral`
-- **Volumetric & raymarched (WebGL2)** — `volumetricNebula` (Beer–Lambert absorption with a
-  Henyey–Greenstein phase function), `starSurface` (granulation + limb darkening + prominences),
-  `atmosphere` (Rayleigh + Mie scattering), `dustLanes` (self-shadowed dust), `protoplanetary`
-- **Instruments** — `spectrograph`, `transitCurve`, `waterfall`, `hrDiagram`, `pulsarTiming`
-- **Pointer-driven & generative** — `gravityWell`, `nebulaPaint` (an advecting, diffusing fluid you
-  paint into), `solarWind` (bow shock + polar cusps), `starForge`, `relativisticJets`
-
-```html
-<div id="deep" style="height:70vh"></div>
-<script>Galaxy.create('volumetricNebula', '#deep', { density: 1.2 });</script>
-```
-
-## ✨ What's new in v3.2 "Cinematic"
-
-- **`Galaxy.scrollScene()`** — bind page scroll to a crossfading sequence of scenes. One call turns
-  a sticky stage into a scroll-scrubbed cinematic, with an `onProgress(p, index, scene)` hook for
-  your own HUD. Only the visible pair runs (battery-friendly), and reduced-motion shows one static
-  frame. The showcase hero is built with it — [see below](#-cinematic-scroll-scenes-v32).
-
-## ✨ What's new in v3 "Nova"
-
-- **One unified API** — `Galaxy.create(type, target, options)` for every animation.
-- **86 animations** — starfield, warp, black hole, nebula, spiral galaxy, meteors, constellation, particle field, aurora, wormhole, orbits, pulsar, mesh gradient, fireflies, matrix rain, plasma, fireworks, snow, waves, DNA helix, lightning, ripples, comets, confetti, bubbles, fog, synthwave grid, rain, vortex, sparkle, neon tunnel, swarm, ribbons, flow field, dotted globe, heartbeat, equalizer, clock, light rays, radar, embers, typewriter, spirograph, **and 17 new in v3.1** — supernova, quasar, star cluster, cosmic web, eclipse, solar corona, galaxy merge, crystal lattice, moiré, starburst, nebula pillars, ion storm, stardust, orrery, oscilloscope, bokeh, magnetosphere, **and 20 new in v3.3** — lensing, accretion disk, n-body, tidal stream, inspiral, volumetric nebula, star surface, atmosphere, dust lanes, protoplanetary disk, spectrograph, transit curve, radio waterfall, H-R diagram, pulsar timing, gravity well, nebula paint, solar wind, star forge, relativistic jets, **and 6 new in v3.4 on the optional three.js tier** — event horizon, molecular cloud, spiral forge, ringed world, gravity sim, star glare.
-- **A real UI kit** — buttons, cards, modals, toasts, tooltips, tabs, accordions, dropdowns, inputs, switches, progress, spinners — all driven by design tokens.
-- **Theming** — light/dark out of the box, fully tokenized via CSS variables and `Galaxy.theme()`.
-- **Accessible & efficient** — respects `prefers-reduced-motion`, one shared rAF loop for the whole page, auto-pause off-screen, HiDPI-aware.
-- **Declarative or imperative** — wire everything with `data-` attributes, or script it.
-
----
-
-## 🚀 Quick start
-
-```html
-<link rel="stylesheet" href="galaxy.css" />
-<script src="galaxy.js"></script>
-
-<div id="hero" style="height: 60vh"></div>
-
+<div id="sky" style="height: 100vh"></div>
 <script>
-  Galaxy.create("nebula", "#hero", {
-    speed: 1.2,
-    colors: ["#7c5cff", "#22d3ee", "#f472b6"],
-  });
+  Galaxy.create("aurora", "#sky", { speed: 0.8 });
 </script>
 ```
 
-Or go fully declarative — no JS needed:
+Without any JavaScript of your own:
 
 ```html
-<div data-galaxy="warp" data-galaxy-speed="1.5" style="height: 400px"></div>
+<div data-galaxy="aurora" data-galaxy-speed="0.8" style="height: 100vh"></div>
 ```
 
-### CDN
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.css" />
-<script src="https://cdn.jsdelivr.net/gh/Edwson/GalaxyJS@v3.4.0/galaxy.min.js"></script>
-```
-
-### npm
+With npm:
 
 ```bash
 npm install github:Edwson/GalaxyJS
@@ -156,123 +39,93 @@ import Galaxy from "galaxyjs";
 import "galaxyjs/galaxy.css";
 ```
 
----
+`Galaxy.create` returns a controller with `update(options)`, `pause()`, `resume()` and `destroy()`.
 
-## 🪐 Animations
+That address always serves the newest version. For a live product, download the files or pin a commit.
 
-```js
-const bg = Galaxy.create("blackHole", "#stage", { radius: 0.2, speed: 1.4 });
-bg.update({ speed: 0.6 }); // live-tweak
-bg.pause();                // pause / resume / destroy
-```
+## The scenes
 
-| `starfield` · `warp` · `blackHole` · `nebula` · `spiral` · `meteors` · `constellation` · `particles` · `aurora` · `wormhole` · `orbits` · `pulsar` · `gradient` · `fireflies` · `matrix` · `plasma` · `fireworks` · `snow` · `waves` · `dna` · `lightning` · `ripples` · `comets` · `confetti` · `bubbles` · `fog` · `grid` · `rain` · `vortex` · `sparkle` · `tunnel` · `swarm` · `ribbons` · `flowfield` · `globe` · `heartbeat` · `equalizer` · `clock` · `rays` · `radar` · `embers` · `typewriter` · `spirograph` · `supernova` · `quasar` · `starcluster` · `cosmicWeb` · `eclipse` · `corona` · `galaxyMerge` · `lattice` · `moire` · `starburst` · `pillars` · `ionstorm` · `stardust` · `orrery` · `oscilloscope` · `bokeh` · `magnetosphere` |
-| --- |
+There are 23. All of them accept `speed`. Most accept `exposure` and `colors`.
 
-Every instance returns a controller with `start / stop / pause / resume /
-update / options / destroy`. See **[docs/API.md](docs/API.md)** for every option.
+| Scene | What it draws | Its own options |
+| --- | --- | --- |
+| `starfield` | The Milky Way edge on, with dust lanes, red hydrogen regions and stars in true blackbody colours | `twinkle` (1) |
+| `warp` | Stars stretched past the window, bluer ahead and redder behind | `stretch` (1), `density` (1) |
+| `aurora` | Aurora curtains marched through altitude, green low down and red higher up, reflected in a lake | `height` (1) |
+| `starSurface` | A star in hydrogen light: fibrils, dark filaments, bright active regions and prominences | `activity` (1) |
+| `atmosphere` | Orbital sunrise with Rayleigh and Mie scattering, clouds and city lights | `haze` (1), `clouds` (1) |
+| `lensing` | A galaxy cluster bending the galaxies behind it into arcs; the pointer carries the cluster | `mass` (1), `density` (1) |
+| `protoplanetary` | A flared disk around a young star, with gaps and wakes where planets are forming | `tilt` (1.05) |
+| `eclipse` | Totality with a threaded corona, prominences and a diamond ring | `corona` (1) |
+| `supernova` | A supernova remnant: hydrogen filaments outside, ionised oxygen inside | `density` (1) |
+| `pulsar` | A neutron star with dipole field lines and two sweeping beams | `spin` (1), `tilt` (0.62) |
+| `comets` | One comet with a straight gas tail and a curved dust tail | `tail` (1) |
+| `wormhole` | Light traced through a wormhole throat to another sky | `throat` (1) |
+| `inspiral` | Two compact masses spiralling in, with gravitational waves drawn on a surface | `amplitude` (1) |
+| `oscilloscope` | Slowly changing Lissajous curves on a phosphor screen | none of its own |
+| `volumetricNebula` | Raymarched gas with Beer-Lambert absorption and Henyey-Greenstein scattering | `density` (1), `absorption` (1), `anisotropy` (0.6) |
+| `dustLanes` | Interstellar dust with self-shadowing, silhouetted against a luminous field | `density` (1), `shadowSteps` (4), `extinction` (1) |
+| `starForge` | Seed star systems that condense out of collapsing clouds | `maxSystems` (4), `formation` (1) |
+| `relativisticJets` | Twin relativistic jets from a spinning black hole and its torus | `beta` (0.96), `tilt` (0.75), `knots` (6) |
+| `eventHorizon` | Schwarzschild black hole ray-traced in curved spacetime, with Doppler beaming | `spin` (1), `tilt` (0.42), `diskInner` (2.6), `diskOuter` (9), `steps` (220) |
+| `molecularCloud` | Raymarched 3D volume lit from within by an embedded protostar | `res` (128), `steps` (64), `density` (9), `shadow` (2.6), `emission` (1.35), `forward` (0.62), `spin` (0.13), `churn` (0.3), `distance` (2.02) |
+| `spiralForge` | 340,000 GPU-instanced stars on differential-rotation orbits | `stars` (340000), `arms` (2), `pitch` (0.5), `spin` (1), `bulge` (0.26), `thickness` (1), `tilt` (36), `size` (1), `tint` (0.34) |
+| `ringedWorld` | Gas giant with Rayleigh atmosphere and mutual ring/planet shadowing | `bands` (9), `ringInner` (1.34), `ringOuter` (2.44), `ringTau` (0.74), `spin` (0.055), `sunElev` (15.5), `haze` (0.34), `sun` (4), `distance` (4.55) |
+| `gravitySim` | GPGPU leapfrog N-body: two interacting disks with tidal tails | `grid` (160), `mass` (9000), `separation` (40), `eccentricity` (0.45), `softening` (2.2), `pointSize` (1), `glow` (1), `bloom` (0.45) |
 
-Add your own:
+## What to know before shipping
 
-```js
-Galaxy.register("rain", { defaults: { count: 200 }, setup(host) { /* ... */ } });
-```
+- **Size.** 44 kB compressed for the script and stylesheet. No required dependencies.
+- **three.js.** Five scenes need it: `eventHorizon`, `molecularCloud`, `spiralForge`, `ringedWorld`, `gravitySim`. It loads the first time one of them is mounted and never otherwise. Supply your own copy with `Galaxy.useThree(THREE)`.
+- **Slow machines.** Shader scenes time their own frames and lower their resolution until they run smoothly. Pass `quality: 1` (or any value from 0.2) to fix it instead.
+- **Off screen.** Scenes stop when they scroll out of view. One animation loop serves the whole page.
+- **Reduced motion.** Visitors who ask for less movement get one still frame.
+- **No WebGL 2.** The scene becomes a still gradient.
 
----
+## Write your own scene
 
-## 🎬 Cinematic scroll scenes (v3.2)
-
-Bind page scroll to a crossfading sequence of scenes — the whole hero in one call:
-
-```html
-<section id="cine" style="height: 360vh;">     <!-- the scroll "track" (gives you room) -->
-  <div style="position: sticky; top: 0; height: 100vh;">
-    <div id="stage" style="position:absolute; inset:0;"></div>
-    <!-- your own HUD/headline overlay here -->
-  </div>
-</section>
-```
-
-```js
-Galaxy.scrollScene("#stage", {
-  scenes: ["galaxyMerge", "quasar", "supernova", "magnetosphere"],
-  track: "#cine",
-  reducedScene: 0, // which single frame to show when motion is off
-  onProgress(p, index, scene) {
-    // p is 0..1 across the whole sequence; index is the active scene.
-    // Drive your own headline, telemetry, scrubber, etc.
-  }
-});
-```
-
-- Pass scenes as `"name"` or `{ type: "name", options: { speed: 1.2 } }`.
-- Only the ≤2 crossfading scenes are mounted at a time, so the engine pauses everything else —
-  no rAF fighting across a long sequence.
-- Under `prefers-reduced-motion`, it renders **one** static frame (`reducedScene`) and still fires
-  `onProgress` once so your copy is correct.
-- Returns `{ progress(), layers, destroy() }`. Call `destroy()` to unbind on teardown.
-
----
-
-## 🧩 UI components
+The noise, starfield, blackbody and tone-mapping functions behind the built-in scenes are available as `kit.glsl`.
 
 ```js
-Galaxy.toast("Saved to your galaxy ✨", { type: "success" });
-
-Galaxy.modal({
-  title: "Welcome 🚀",
-  body: "Built with one call.",
-  actions: [
-    { label: "Cancel", variant: "ghost" },
-    { label: "Launch", variant: "primary", onClick: () => {} },
-  ],
+Galaxy.extend((kit) => {
+  kit.registerShader("dawn", {
+    fragment: kit.glsl + `
+      void main() {
+        vec2 p = view();
+        vec3 col = stars(normalize(vec3(p, -1.0)), 1.0);
+        col += bb(4200.0) * 0.02 / (dot(p, p) + 0.02);
+        fragColor = vec4(tone(col), 1.0);
+      }`,
+  });
 });
 
-const ok = await Galaxy.confirm("Eject the pod?");
+Galaxy.create("dawn", "#sky");
 ```
 
-Tooltips, tabs, accordions and dropdowns are declarative — add the markup and
-`Galaxy.autoInit()` (called automatically) wires them up:
+You can [try this in the browser](https://edwson.github.io/GalaxyJS/#write).
+
+## Coming from 3.x
+
+Version 4 cut the set from 86 scenes to 23. Ten stayed as they were, thirteen were redrawn under the same name, and the other 63 moved to a separate file. Load it after the main one and existing code keeps working:
 
 ```html
-<button class="gx-btn gx-btn--primary" data-gx-tooltip="Hello!">Hover me</button>
+<script src="https://edwson.github.io/GalaxyJS/galaxy.classic.min.js"></script>
 ```
-
----
-
-## 🎨 Theming
 
 ```js
-Galaxy.toggleTheme();                     // dark <-> light
-Galaxy.theme({ accent: "#ff5d8f" });      // override any token
+import classic from "galaxyjs/classic";
+classic(Galaxy);
 ```
 
-```css
-:root { --gx-accent: #ff5d8f; --gx-radius: 18px; }
-```
+The thirteen redrawn scenes have different options. If you need the old drawing of one of them, stay on `@v3.4.0`.
 
----
+## Interface parts
 
-## ♿ Accessibility & performance
+`galaxy.css` includes buttons, tabs, tables, form controls, dialogs, drawers and notifications that stay readable over a moving picture. Set `--gx-accent` to use your own colour, and `data-galaxy-theme="light"` for the light theme. See [docs/API.md](docs/API.md).
 
-- Honors `prefers-reduced-motion` (renders one static frame, no loop).
-- A single `requestAnimationFrame` drives every surface on the page.
-- Surfaces auto-pause when scrolled off-screen (`IntersectionObserver`).
-- Canvases render at `devicePixelRatio` for crisp edges; `.destroy()` cleans up everything.
+## For AI agents
 
----
-
-## 🤖 Use it with AI / MCP
-
-GalaxyJS ships a Model Context Protocol server and a compact machine-readable
-manifest, so an AI agent can discover and use **every** animation and component
-in one line — at minimal token cost.
-
-- [`galaxy.manifest.json`](galaxy.manifest.json) — the full API as compact JSON (single source of truth).
-- [`llms.txt`](llms.txt) — a token-efficient guide AI tools read directly.
-- [`mcp/`](mcp/) — an MCP server exposing `galaxy_quickstart`, `galaxy_list`, `galaxy_get`, `galaxy_snippet`.
-
-Add it to any MCP client (e.g. Claude Desktop):
+[`galaxy.manifest.json`](galaxy.manifest.json) lists every scene and option, [`llms.txt`](llms.txt) is a short guide, and [`mcp/`](mcp/) is an MCP server:
 
 ```json
 {
@@ -282,26 +135,12 @@ Add it to any MCP client (e.g. Claude Desktop):
 }
 ```
 
-Then ask: *"Use GalaxyJS to add a nebula background to #hero"* → the agent calls
-`galaxy_snippet` and returns ready-to-paste code. See [mcp/README.md](mcp/README.md).
+## Development
 
----
-
-## 📁 Project layout
-
-```
-galaxy.js              # the runtime (UMD: <script> / CommonJS / bundler)
-galaxy.css             # design tokens + components + animation surfaces
-galaxy.d.ts            # TypeScript definitions
-galaxy.manifest.json   # machine-readable API (single source of truth)
-llms.txt               # token-efficient guide for AI tools
-index.html             # interactive playground (open in any browser)
-mcp/                   # Model Context Protocol server
-docs/API.md            # full API reference
+```bash
+npm install
+npm start          # serve the viewer locally
+npm run validate   # manifest, lint, build, tests
 ```
 
----
-
-## License
-
-MIT © [Ed Chen](https://www.edwson.com). See [LICENSE](LICENSE).
+MIT © [Ed Chen](https://edwson.com)

@@ -3,6 +3,28 @@
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/);
 versioning: [SemVer](https://semver.org/).
 
+## [4.0.0] — 2026-12-31
+Fewer scenes, drawn better.
+### Changed
+- **The main file now holds 23 scenes instead of 86.** Ten are unchanged: `volumetricNebula`,
+  `dustLanes`, `relativisticJets`, `starForge`, `oscilloscope`, `eventHorizon`, `molecularCloud`,
+  `spiralForge`, `ringedWorld`, `gravitySim`.
+- **Thirteen were redrawn as WebGL2 shaders under the same name:** `starfield`, `warp`, `aurora`,
+  `starSurface`, `atmosphere`, `lensing`, `protoplanetary`, `eclipse`, `supernova`, `pulsar`,
+  `comets`, `wormhole`, `inspiral`. Their options are different.
+- **The other 63 moved to `galaxy.classic.js`, unchanged.** Load it after `galaxy.js`.
+- The interface parts are restyled: flat fills, a neutral palette and one accent. Gradients, glows
+  and side stripes are gone. `.gx-text-gradient` still exists but no longer does anything.
+- The viewer at edwson.github.io/GalaxyJS is new.
+### Added
+- `Galaxy.extend(kit => …)` with `kit.glsl`: the noise, starfield, blackbody and tone-mapping
+  functions the built-in scenes use.
+- Shader scenes adapt their resolution to the machine. `quality` fixes it instead.
+- three.js scenes rebuild when an option that is baked into them changes, such as `colors` or `arms`.
+### Fixed
+- Changing `speed` on a redrawn scene no longer makes it jump.
+- The still fallback cleared the canvas with invalid colour values.
+
 ## [3.4.0] "Optics" — 2026-08-07
 ### Added
 - **An optional three.js tier — the library still has zero *required* dependencies.**

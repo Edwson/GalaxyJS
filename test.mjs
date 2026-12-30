@@ -32,7 +32,9 @@ const COUNT = manifest.animations.length;
 ok(runtimeNames.length === COUNT, 'runtime and manifest agree on the animation count (' + COUNT + ')');
 // A floor, not a literal: catches accidental deletion without breaking on every
 // addition. Raise it when a release intentionally removes animations.
-ok(runtimeNames.length >= 80, 'no animations were lost (>= 80, got ' + runtimeNames.length + ')');
+ok(runtimeNames.length >= 23, 'no scenes were lost (>= 23, got ' + runtimeNames.length + ')');
+const classicNames = manifest.classic.names;
+ok(classicNames.length >= 63 && classicNames.every((n) => !runtimeNames.includes(n)), 'classic scenes are listed separately (' + classicNames.length + ')');
 
 console.log('WebGL2 tier');
 const src = read('galaxy.js');
@@ -48,7 +50,7 @@ ok(/function registerThree\(/.test(src), 'registerThree (three.js sugar) is pres
 ok(/function threeRenderer\(/.test(src) && /function threeDispose\(/.test(src), 'the three helpers are present');
 ok(typeof Galaxy.rendererOf === 'function' && typeof Galaxy.useThree === 'function', 'rendererOf / useThree are on the public API');
 const threeNames = runtimeNames.filter((n) => Galaxy.rendererOf(n) === 'three');
-ok(threeNames.length >= 6, 'the three.js scenes are registered (>= 6, got ' + threeNames.length + ')');
+ok(threeNames.length >= 5, 'the three.js scenes are registered (>= 5, got ' + threeNames.length + ')');
 ok(manifest.animations.every((a) => ['2d', 'webgl2', 'three'].includes(a.renderer)), 'every manifest animation declares a known renderer tier');
 ok(
   threeNames.every((n) => manifest.optionalDependency.usedBy.includes(n)),
@@ -88,11 +90,23 @@ console.log('counts agree across files');
 ok(new RegExp(COUNT + ' canvas').test(pkg.description), 'package.json description states the real count (' + COUNT + ')');
 const dtsCount = (dts.match(/AnimationType\s*=([\s\S]*?);/)[1].match(/"[a-zA-Z]+"/g) || []).length;
 ok(dtsCount === COUNT, 'galaxy.d.ts declares every animation in AnimationType (' + COUNT + ', got ' + dtsCount + ')');
-ok(new RegExp(COUNT + ' canvas').test(read('llms.txt')), 'llms.txt states the real count (' + COUNT + ')');
+ok(new RegExp(COUNT + ' canvas').test(read('llms.txt')) && new RegExp('are ' + COUNT + '\\.').test(read('README.md')), 'llms.txt and README state the real count (' + COUNT + ')');
 
 console.log('cdn points at the minified bundles');
 ok(/galaxy\.min\.js/.test(manifest.cdn.js) && /galaxy\.min\.css/.test(manifest.cdn.css), 'manifest cdn references galaxy.min.* ');
 ok(pkg.unpkg === 'galaxy.min.js' && pkg.jsdelivr === 'galaxy.min.js', 'package unpkg/jsdelivr point at galaxy.min.js');
+
+console.log('classic add-on');
+require('./galaxy.classic.js')(Galaxy);
+ok(classicNames.every((n) => Galaxy.rendererOf(n)), 'every classic scene registers from galaxy.classic.js');
+ok(Galaxy.rendererOf('nebula') === '2d' && Galaxy.defaults('nebula'), 'names from 3.x still resolve with the add-on');
+
+console.log('showcase');
+const site = read('site/site.js');
+const shown = [...site.matchAll(/^ {4}\['(\w+)', '/gm)].map((m) => m[1]);
+ok(shown.length === COUNT && runtimeNames.every((n) => shown.includes(n)), 'the showcase presents every scene (' + shown.length + ')');
+ok(shown.every((n) => existsSync(join(here, 'site/shots', n + '.webp')) && existsSync(join(here, 'site/shots/s', n + '.webp'))), 'every scene has its stills');
+ok(new RegExp('data-count>' + COUNT + '<').test(read('index.html')), 'the page states the real count without JavaScript');
 
 console.log('build artifacts (if present)');
 if (existsSync(join(here, 'galaxy.min.js'))) {

@@ -29,6 +29,11 @@ const js = await terser(read('galaxy.js'), {
 if (js.error) throw js.error;
 writeFileSync(join(here, 'galaxy.min.js'), js.code + '\n');
 
+// The older scenes, as a separate add-on.
+const old = await terser(read('galaxy.classic.js'), { compress: { passes: 2 }, mangle: true, format: { comments: false } });
+if (old.error) throw old.error;
+writeFileSync(join(here, 'galaxy.classic.min.js'), old.code + '\n');
+
 // CSS — structural minify (safe; preserves calc()/custom properties).
 const css = csso(read('galaxy.css')).css;
 writeFileSync(join(here, 'galaxy.min.css'), css + '\n');
@@ -36,4 +41,5 @@ writeFileSync(join(here, 'galaxy.min.css'), css + '\n');
 const jOut = js.code, cOut = css;
 console.log('galaxy.min.js  ', kb(jOut.length), '· gzip', kb(gz(jOut)));
 console.log('galaxy.min.css ', kb(cOut.length), '· gzip', kb(gz(cOut)));
+console.log('galaxy.classic.min.js', kb(old.code.length), '· gzip', kb(gz(old.code)));
 console.log('total gzip     ', kb(gz(jOut) + gz(cOut)));
