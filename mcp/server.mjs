@@ -2,7 +2,7 @@
 /* GalaxyJS MCP server (stdio). Lets any MCP client discover and use every
  * GalaxyJS animation & component in one line, at minimal token cost.
  *
- * Run:        npx -y galaxyjs-mcp        (or)  node mcp/server.mjs
+ * Run:        npx -y --package=github:Edwson/GalaxyJS galaxyjs-mcp        (or)  node mcp/server.mjs
  * Inspector:  npx @modelcontextprotocol/inspector node mcp/server.mjs
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";

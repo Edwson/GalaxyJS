@@ -23,7 +23,7 @@ All tools are read-only.
 ```json
 {
   "mcpServers": {
-    "galaxyjs": { "command": "npx", "args": ["-y", "galaxyjs-mcp"] }
+    "galaxyjs": { "command": "npx", "args": ["-y", "--package=github:Edwson/GalaxyJS", "galaxyjs-mcp"] }
   }
 }
 ```
